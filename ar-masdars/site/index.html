@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المصادر وصيغ الزوائد — أوزان الأفعال ومصادرها ومعانيها</title>
+  <meta name="description" content="قاعدة بيانات تفاعلية تربط أوزان الأفعال بأوزان مصادرها، وصيغ الأفعال المزيدة بمعانيها، مستخرجة من «شذا العرف في فن الصرف»: جدول، ومخطّط سانكي، ومصفوفة." />
+  <meta name="theme-color" content="#f5f1e8" />
+
+  <!-- resolve the saved theme before first paint (no flash of the wrong mode) -->
+  <script>
+    (function () {
+      try {
+        var choice = localStorage.getItem("theme") || "auto";
+        var dark = choice === "dark" || (choice === "auto" &&
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var root = document.documentElement;
+        root.dataset.theme = dark ? "dark" : "light";
+        root.dataset.themeChoice = choice;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- «أدوات التحليل اللغوي»: the ecosystem menu; the same file every sister site carries (canonical copy in the wikitermbase repo). -->
+  <script defer src="ecosystem-switcher.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="title-row">
+        <div class="brand">
+          <h1>المصادر وصيغ الزوائد</h1>
+          <span class="draft-badge" title="استُخرجت البيانات وضُبطت بالشكل آليًّا ولم يراجعها مختصّ بعد">مسوّدة لم تُراجَع</span>
+        </div>
+        <div class="header-actions">
+          <ecosystem-switcher></ecosystem-switcher>
+          <div class="theme-toggle" id="theme-toggle" role="group" aria-label="نمط العرض">
+            <button class="theme-btn" data-theme-choice="auto" type="button" aria-label="تلقائي (حسب النظام)" title="تلقائي (حسب النظام)">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+            </button>
+            <button class="theme-btn" data-theme-choice="light" type="button" aria-label="فاتح" title="فاتح">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </button>
+            <button class="theme-btn" data-theme-choice="dark" type="button" aria-label="داكن" title="داكن">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+          </div>
+          <a id="repo-link" class="repo-link" href="#" hidden>المستودع على GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="datasets" role="group" aria-label="الجدول المعروض">
+        <button class="dataset is-active" data-table="masdar" type="button" aria-pressed="true">المصادر</button>
+        <button class="dataset" data-table="maani" type="button" aria-pressed="false">معاني صيغ الزوائد</button>
+      </div>
+      <p class="subtitle" id="subtitle"></p>
+      <p class="credits">
+        المصدر: «شذا العرف في فن الصرف» لأحمد الحملاوي (ت 1351 هـ)
+        <span class="sep">·</span>
+        استُخرجت البيانات وضُبطت بالشكل آليًّا، ولم يراجعها مختصّ بعد
+      </p>
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <div class="downloads">
+        <span class="dl-label" id="dl-label">تنزيل البيانات:</span>
+        <a id="dl-csv" href="#" download>CSV</a>
+        <a id="dl-json" href="#" download>JSON</a>
+        <a id="dl-xlsx" href="#" download>XLSX</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs wrap" role="tablist">
+    <button class="tab is-active" data-view="table" role="tab" aria-selected="true">الجدول</button>
+    <button class="tab" data-view="graph" role="tab" aria-selected="false">مخطّط سانكي</button>
+    <button class="tab" data-view="matrix" role="tab" aria-selected="false">المصفوفة</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- ============================ TABLE ============================ -->
+    <section id="view-table" class="view is-active">
+      <div class="controls">
+        <div class="control search">
+          <input id="search" type="search" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="control">
+          <span class="control-label" id="type-label"></span>
+          <div class="chips" id="type-filter"></div>
+        </div>
+        <div class="control" id="sec-control" hidden>
+          <span class="control-label">الباب</span>
+          <select id="sec-select"></select>
+        </div>
+        <div class="control">
+          <span class="control-label">العرض</span>
+          <div class="chips" id="mode-filter"></div>
+        </div>
+      </div>
+      <div id="active-filter" class="active-filter" hidden></div>
+      <p class="result-count" id="result-count"></p>
+      <div class="table-scroll">
+        <table id="table" class="data-table"></table>
+      </div>
+      <p class="empty" id="empty" hidden>لا توجد نتائج مطابقة.</p>
+    </section>
+
+    <!-- ============================ MATRIX ============================ -->
+    <section id="view-matrix" class="view">
+      <div class="controls">
+        <div class="control">
+          <span class="control-label">الترتيب</span>
+          <div class="chips" id="matrix-order">
+            <button class="chip is-active" data-order="degree">بحسب الكثرة</button>
+            <button class="chip" data-order="book">بترتيب الكتاب</button>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="matrix" class="matrix-scroll"></div>
+    </section>
+
+    <!-- ============================ SANKEY ============================ -->
+    <section id="view-graph" class="view">
+      <div class="controls">
+        <div class="control">
+          <span class="control-label">العرض</span>
+          <select id="focus-select"></select>
+        </div>
+        <button id="sankey-reset" class="chip reset-btn" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          كل التقابُلات
+        </button>
+        <p class="graph-hint">يعرض المخطّط جميع التقابُلات. انقر على أيِّ عنصرٍ للتركيز عليه، ومرّر المؤشر لإبراز ارتباطاته، وعلى أيِّ خيطٍ لرؤية أمثلته. وانقر زرّ «كل التقابُلات» للعودة إلى العرض الكامل.</p>
+      </div>
+      <div class="sankey-axes">
+        <span class="ax"><i class="sw singular"></i> <span id="ax-src"></span></span>
+        <span class="ax"><span id="ax-dst"></span> <i class="sw adj"></i></span>
+      </div>
+      <div id="sankey" class="sankey"></div>
+      <p id="sankey-fallback" class="empty" hidden>تعذّر تحميل مكتبة الرسم. تظهر العلاقات كاملةً في تبويبَي «الجدول» و«المصفوفة».</p>
+    </section>
+  </main>
+
+  <!-- shared tooltip for the matrix -->
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <footer class="site-footer wrap">
+    <p>مستخرَجٌ من «شذا العرف في فن الصرف» لأحمد بن محمد الحملاوي (ت 1351 هـ)، وأرقام الصفحات لطبعة مكتبة الرشد بالرياض. النصّ المعتمد غير مشكول، فالشكل كلّه مضاف عند إعداد البيانات.</p>
+    <p><strong>مسوّدة:</strong> لم يراجع مختصٌّ هذه البيانات بعد؛ يُرجى التحقّق منها قبل الاعتماد عليها.</p>
+    <p class="muted" id="generated"></p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script defer src="assets/vendor/echarts.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
